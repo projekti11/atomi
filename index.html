@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bota e Atomit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#060a19; --bg2:#0b1230; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --border:rgba(160,180,255,.14); --text:#e9edff; --muted:#a2acd0; --dim:#6f7aa3;
+  --proton:#ff5d73; --neutron:#9fb0d4; --electron:#45d4ff; --accent:#a78bfa; --gold:#ffd166; --green:#5eead4;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.15;margin:0}
+p{margin:0 0 .9em}
+a{color:inherit}
+#stars{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(6,10,25,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font-family:"Space Grotesk";font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.links::-webkit-scrollbar{display:none}
+.links a{text-decoration:none;font-size:.84rem;color:var(--muted);padding:6px 11px;border-radius:99px;white-space:nowrap;transition:.2s}
+.links a:hover,.links a.active{color:var(--text);background:var(--card2)}
+
+/* HERO */
+.hero{min-height:calc(100vh - 58px);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:30px;padding:40px 0 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--electron);font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--electron)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:700;letter-spacing:-.02em}
+.grad{background:linear-gradient(100deg,var(--electron),var(--accent) 50%,var(--proton));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:520px;margin:22px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font:inherit;font-weight:600;transition:.2s}
+.btn:hover{background:var(--card2);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(100deg,#2bb8ff,#8b6cf6);border:0;color:#fff;box-shadow:0 8px 30px -8px rgba(80,140,255,.6)}
+.hero-atom{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.hero-atom svg{width:100%;height:100%;overflow:visible}
+.spin-slow{transform-origin:250px 250px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;font-size:.88rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.dot.p{background:radial-gradient(circle at 35% 35%,#ffb3bd,var(--proton))}
+.dot.n{background:radial-gradient(circle at 35% 35%,#eef2ff,var(--neutron))}
+.dot.e{background:var(--electron);box-shadow:0 0 10px var(--electron)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:auto;text-align:left;padding-top:30px}.hero-atom{max-width:380px;order:-1}}
+
+/* SECTIONS */
+section.s{padding:90px 0;border-top:1px solid rgba(160,180,255,.07)}
+.s-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:40px}
+.num{font-family:"Space Grotesk";font-weight:700;font-size:.95rem;color:var(--electron);border:1px solid rgba(69,212,255,.35);border-radius:12px;padding:6px 11px;flex:none;margin-top:6px}
+.s-head h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.015em}
+.s-head p{color:var(--muted);margin:10px 0 0;max-width:720px;font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.hl{color:var(--gold);font-weight:600}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(167,139,250,.15);color:#cbb8ff}
+
+/* TIMELINE */
+.timeline{position:relative;margin-left:10px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--electron),var(--accent),var(--proton))}
+.tl{position:relative;padding:0 0 30px 34px}
+.tl::before{content:"";position:absolute;left:-7px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--electron);box-shadow:0 0 14px rgba(69,212,255,.6)}
+.tl .yr{font-family:"Space Grotesk";font-weight:700;color:var(--electron);font-size:1.05rem}
+.tl h3{font-size:1.2rem;margin:2px 0 6px}
+.tl p{color:var(--muted);margin:0}
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media (max-width:760px){.tl-grid{grid-template-columns:1fr}}
+
+/* STRUCTURE */
+.struct{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+@media (max-width:860px){.struct{grid-template-columns:1fr}}
+.struct-svg{width:100%;max-width:500px;margin:0 auto;display:block}
+.particles{display:grid;gap:14px}
+.particle{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center}
+.pball{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.3rem;color:#fff;font-family:"Space Grotesk"}
+.pball.p{background:radial-gradient(circle at 35% 30%,#ffc0c8,var(--proton) 60%,#b3203a);box-shadow:0 0 24px rgba(255,93,115,.4)}
+.pball.n{background:radial-gradient(circle at 35% 30%,#fff,var(--neutron) 60%,#5a6b93);color:#1b2340;box-shadow:0 0 24px rgba(159,176,212,.3)}
+.pball.e{background:radial-gradient(circle at 35% 30%,#d8f7ff,var(--electron) 60%,#0f7fb0);box-shadow:0 0 24px rgba(69,212,255,.5);color:#05293a}
+.particle h4{font-size:1.1rem}
+.particle .row{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
+.particle .row b{color:var(--text);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.tbl-wrap{overflow-x:auto}
+.scale{display:flex;align-items:center;gap:18px;margin-top:22px}
+.scale .big{font-size:2.6rem}
+
+/* NOTATION */
+.nuc{font-family:"Space Grotesk";font-weight:700;display:inline-flex;align-items:center;line-height:1}
+.nuc-ms{display:inline-flex;flex-direction:column;align-items:flex-end;font-size:.42em;line-height:1.05;margin-right:.08em;font-weight:600}
+.nuc-ms .a{color:var(--gold)} .nuc-ms .z{color:var(--electron)}
+.big-nuc{font-size:6rem}
+.formula{font-family:"Space Grotesk";font-size:1.15rem;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:10px 0;text-align:center}
+.formula b{color:var(--gold)}
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;align-items:center}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:.82rem;color:var(--muted);font-weight:600}
+select,input[type=number]{font:inherit;color:var(--text);background:#0e1636;border:1px solid var(--border);border-radius:10px;padding:10px 12px;width:100%}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.box{border-radius:14px;padding:12px;text-align:center;border:1px solid var(--border);background:var(--card)}
+.box .v{font-family:"Space Grotesk";font-size:2rem;font-weight:700}
+.box .l{font-size:.78rem;color:var(--muted)}
+.box.p .v{color:var(--proton)} .box.n .v{color:var(--neutron)} .box.e .v{color:var(--electron)}
+.err{color:var(--proton);font-size:.9rem;min-height:1.4em}
+
+/* TABS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{font:inherit;font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;transition:.2s}
+.tab.on{background:linear-gradient(100deg,#2bb8ff,#8b6cf6);color:#fff;border-color:transparent}
+.iso-card{text-align:center;display:flex;flex-direction:column;align-items:center}
+.iso-card svg{width:150px;height:150px;margin:6px 0 10px}
+.iso-card h3{font-size:1.25rem;margin-top:4px}
+.iso-card .big-nuc{font-size:3.2rem}
+.iso-meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.chip{font-size:.8rem;padding:4px 10px;border-radius:99px;border:1px solid var(--border);background:var(--card2)}
+.chip.p{color:#ffadb8} .chip.n{color:#d3dcf2}
+
+/* ATOM CANVASES */
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+@media (max-width:860px){.lab{grid-template-columns:1fr}}
+.cv-wrap{position:relative;background:radial-gradient(circle at 50% 50%,rgba(90,110,220,.14),transparent 65%);border:1px solid var(--border);border-radius:var(--radius);aspect-ratio:1;width:100%;max-width:520px;margin:0 auto}
+.cv-wrap canvas{width:100%;height:100%;display:block}
+.cv-badge{position:absolute;top:14px;left:14px;font-size:.78rem;color:var(--muted)}
+.tile{display:inline-grid;grid-template-rows:auto 1fr auto;width:118px;height:132px;padding:10px 12px;border-radius:14px;background:linear-gradient(150deg,rgba(69,212,255,.2),rgba(167,139,250,.2));border:1px solid rgba(160,180,255,.3)}
+.tile .z{font-size:.9rem;font-weight:600}
+.tile .sym{font-family:"Space Grotesk";font-size:2.7rem;font-weight:700;line-height:1;align-self:center}
+.tile .nm{font-size:.8rem;color:var(--muted)}
+.el-head{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.el-head h3{font-size:1.7rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.95rem;margin:14px 0}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600}
+.cfg{font-family:"Space Grotesk";font-size:1.2rem;letter-spacing:.04em;color:var(--gold)}
+input[type=range]{width:100%;accent-color:#45d4ff}
+.ptable{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:18px}
+.ptable button{font:inherit;aspect-ratio:1;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-family:"Space Grotesk";font-weight:600;font-size:.92rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:.15s;padding:0}
+.ptable button small{font-size:.55rem;color:var(--dim);margin-bottom:2px;font-family:Inter}
+.ptable button:hover{background:var(--card2);transform:translateY(-2px)}
+.ptable button.on{background:linear-gradient(140deg,#2bb8ff,#8b6cf6);border-color:transparent}
+.ptable button.on small{color:#e6ecff}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ion-formula{font-family:"Space Grotesk";font-size:3.6rem;font-weight:700;line-height:1}
+.ion-formula sup{font-size:.45em;color:var(--gold);margin-left:2px}
+.badge{display:inline-block;padding:5px 12px;border-radius:99px;font-size:.82rem;font-weight:700}
+.badge.cat{background:rgba(255,93,115,.18);color:#ffb3bd}
+.badge.an{background:rgba(255,209,102,.18);color:var(--gold)}
+.badge.neu{background:rgba(94,234,212,.15);color:var(--green)}
+.ok{color:var(--green);font-weight:600}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.presets button{font:inherit;font-family:"Space Grotesk";font-weight:600;padding:6px 13px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+.presets button:hover{background:var(--card2)}
+.eq{font-family:"Space Grotesk";font-size:1.05rem;background:var(--card2);border-radius:12px;padding:12px 16px;margin:8px 0}
+.eq .arrow{color:var(--electron)}
+
+/* MODELS */
+.models{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media (max-width:1050px){.models{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.models{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.models{grid-template-columns:1fr}}
+.model svg{width:100%;aspect-ratio:1;display:block;margin-bottom:12px;background:radial-gradient(circle,rgba(120,140,255,.1),transparent 70%);border-radius:14px}
+.model h3{font-size:1.1rem}
+.model .yr{color:var(--electron);font-weight:700;font-size:.82rem;font-family:"Space Grotesk"}
+.model p{font-size:.88rem;color:var(--muted);margin:.5em 0}
+.model .lim{font-size:.82rem;color:#ffb3bd;border-top:1px dashed var(--border);padding-top:8px;margin-top:8px}
+.arrow-line{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:.85rem;margin:18px 0 0}
+.arrow-line::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--electron),var(--proton))}
+
+/* SHELLS TABLE */
+.shell-cap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+@media (max-width:600px){.shell-cap{grid-template-columns:1fr 1fr}}
+.shell-cap .card{text-align:center;padding:18px}
+.shell-cap .L{font-family:"Space Grotesk";font-size:2.2rem;font-weight:700}
+.shell-cap .max{color:var(--gold);font-weight:700}
+.rules li{margin-bottom:8px;color:var(--muted)} .rules li b{color:var(--text)}
+
+/* LIFE & FACTS */
+.life .ico{font-size:2rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--card2);margin-bottom:14px}
+.life h3{font-size:1.15rem;margin-bottom:6px}
+.life p{color:var(--muted);font-size:.93rem;margin:0}
+.fact{position:relative;overflow:hidden}
+.fact .stat{font-family:"Space Grotesk";font-size:2.2rem;font-weight:700;line-height:1.1;margin-bottom:8px}
+.fact p{color:var(--muted);margin:0;font-size:.93rem}
+.fact::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.25),transparent 70%)}
+
+/* QUIZ */
+.quiz{max-width:760px;margin:0 auto}
+.q{margin-bottom:18px}
+.q h4{font-size:1.08rem;margin-bottom:12px;font-family:Inter;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:560px){.opts{grid-template-columns:1fr}}
+.opts button{font:inherit;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:.15s}
+.opts button:hover:not(:disabled){background:var(--card2)}
+.opts button.right{background:rgba(94,234,212,.16);border-color:var(--green)}
+.opts button.wrong{background:rgba(255,93,115,.16);border-color:var(--proton)}
+.opts button:disabled{cursor:default}
+.score{text-align:center;font-family:"Space Grotesk";font-size:1.4rem;margin-top:20px}
+
+footer{padding:50px 0 60px;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.spin-slow{animation:none}.reveal{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<!-- global gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gp" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd0d6"/><stop offset=".55" stop-color="#ff5d73"/><stop offset="1" stop-color="#a51d36"/></radialGradient>
+    <radialGradient id="gn" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#9fb0d4"/><stop offset="1" stop-color="#4e5d82"/></radialGradient>
+    <radialGradient id="ge" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#e6fbff"/><stop offset=".6" stop-color="#45d4ff"/><stop offset="1" stop-color="#0d7aa8"/></radialGradient>
+    <radialGradient id="gglow"><stop offset="0" stop-color="#ff7a8c" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a8c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gdalton" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e3e8ff"/><stop offset=".5" stop-color="#7d8bbd"/><stop offset="1" stop-color="#2a3358"/></radialGradient>
+    <radialGradient id="gthomson" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#ffd6c2"/><stop offset=".6" stop-color="#f08a8a"/><stop offset="1" stop-color="#9c3b5a"/></radialGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40"><g fill="none" stroke="#45d4ff" stroke-width="2"><ellipse cx="20" cy="20" rx="17" ry="6.5"/><ellipse cx="20" cy="20" rx="17" ry="6.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="6.5" transform="rotate(120 20 20)"/></g><circle cx="20" cy="20" r="3.6" fill="#ff5d73"/></svg>
+      Atomi
+    </a>
+    <div class="links" id="links">
+      <a href="#historia">Historia</a>
+      <a href="#struktura">Struktura</a>
+      <a href="#numrat">Z dhe A</a>
+      <a href="#izotopet">Izotopet</a>
+      <a href="#jonet">Jonet</a>
+      <a href="#modelet">Modelet</a>
+      <a href="#shtresat">Shtresat</a>
+      <a href="#jeta">Jeta e përditshme</a>
+      <a href="#kuriozitete">Kuriozitete</a>
+      <a href="#kuiz">Kuiz</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <div class="eyebrow">Projekt në Kimi</div>
+    <h1>Atomi — <span class="grad">blloku ndërtues</span> i gjithçkaje</h1>
+    <p class="lead">Çdo gjë që shohim e prekim – ajri, uji, trupi ynë, yjet – përbëhet nga atome. Në këtë projekt zbulojmë historinë e tij, si është ndërtuar dhe pse është kaq i rëndësishëm.</p>
+    <a class="btn primary" href="#historia">Fillo udhëtimin ↓</a>
+    <a class="btn" href="#shtresat" style="margin-left:6px">Ndërto një atom</a>
+    <div class="legend">
+      <span><i class="dot p"></i>Protone (+)</span>
+      <span><i class="dot n"></i>Neutrone (0)</span>
+      <span><i class="dot e"></i>Elektrone (−)</span>
+    </div>
+  </div>
+  <div class="hero-atom">
+    <svg viewBox="0 0 500 500" id="heroSvg" aria-label="Atom i animuar"></svg>
+  </div>
+</header>
+
+<main>
+<!-- 1 HISTORIA -->
+<section class="s" id="historia">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">01</span><div><h2>Historia e zbulimit të atomit</h2><p>Ideja e atomit lindi si filozofi 2 400 vjet më parë dhe u bë shkencë vetëm në 200 vitet e fundit, falë eksperimenteve gjithnjë e më të zgjuara.</p></div></div>
+    <div class="tl-grid">
+      <div class="timeline">
+        <div class="tl reveal"><div class="yr">~400 p.e.s.</div><h3>Demokriti dhe Leukipi</h3><p>Filozofët grekë thanë se materia nuk mund të ndahet pafundësisht. Grimcën më të vogël e quajtën <i>atomos</i> – “e pandashme”.</p></div>
+        <div class="tl reveal"><div class="yr">1803</div><h3>John Dalton</h3><p>Teoria e parë shkencore: çdo element përbëhet nga atome të njëjta; atomet bashkohen në raporte të thjeshta për të formuar komponime.</p></div>
+        <div class="tl reveal"><div class="yr">1897</div><h3>J. J. Thomson – elektroni</h3><p>Me tubin katodik zbuloi elektronin, grimcën e parë nënatomike. Atomi nuk ishte më “i pandashëm”.</p></div>
+        <div class="tl reveal"><div class="yr">1909–1911</div><h3>Ernest Rutherford – bërthama</h3><p>Eksperimenti me fletën e arit tregoi se atomi ka një bërthamë të vogël, të dendur dhe pozitive në qendër.</p></div>
+      </div>
+      <div class="timeline">
+        <div class="tl reveal"><div class="yr">1913</div><h3>Niels Bohr – shtresat</h3><p>Elektronet lëvizin vetëm në nivele të caktuara energjie (shtresa) rreth bërthamës.</p></div>
+        <div class="tl reveal"><div class="yr">1919</div><h3>Rutherford – protoni</h3><p>Identifikoi protonin si grimcën pozitive të bërthamës.</p></div>
+        <div class="tl reveal"><div class="yr">1926</div><h3>Erwin Schrödinger – modeli kuantik</h3><p>Ekuacioni valor përshkruan elektronet si “re” probabiliteti (orbitale), jo si planete në orbita.</p></div>
+        <div class="tl reveal"><div class="yr">1932</div><h3>James Chadwick – neutroni</h3><p>Zbuloi neutronin, grimcën pa ngarkesë në bërthamë. Kështu u plotësua tabloja: proton, neutron, elektron.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 STRUKTURA -->
+<section class="s" id="struktura">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">02</span><div><h2>Struktura e atomit</h2><p>Atomi ka dy pjesë kryesore: <b>bërthamën</b> në qendër (protone + neutrone) dhe <b>shtresat elektronike</b> ku lëvizin elektronet.</p></div></div>
+    <div class="struct">
+      <div class="reveal"><svg class="struct-svg" viewBox="0 0 590 440" id="structSvg" aria-label="Diagrami i atomit të karbonit"></svg></div>
+      <div class="particles reveal">
+        <div class="card particle"><div class="pball p">+</div><div><h4>Protoni <span class="muted small">p⁺</span></h4><div class="row"><span>Ngarkesa: <b>+1</b></span><span>Masa: <b>≈ 1 u</b> (1,673·10⁻²⁷ kg)</span><span>Vendi: <b>bërthama</b></span></div></div></div>
+        <div class="card particle"><div class="pball n">0</div><div><h4>Neutroni <span class="muted small">n⁰</span></h4><div class="row"><span>Ngarkesa: <b>0</b></span><span>Masa: <b>≈ 1 u</b> (1,675·10⁻²⁷ kg)</span><span>Vendi: <b>bërthama</b></span></div></div></div>
+        <div class="card particle"><div class="pball e">−</div><div><h4>Elektroni <span class="muted small">e⁻</span></h4><div class="row"><span>Ngarkesa: <b>−1</b></span><span>Masa: <b>≈ 1/1836 u</b> (9,109·10⁻³¹ kg)</span><span>Vendi: <b>shtresat</b></span></div></div></div>
+        <div class="card">
+          <div class="scale"><div class="big">🏟️</div><p style="margin:0">Atomi ka diametër rreth <span class="hl">0,1 nm</span>, kurse bërthama rreth <span class="hl">100 000 herë më e vogël</span>. Nëse bërthama do ishte sa një bizele, atomi do ishte sa një stadium futbolli – megjithatë aty është <b>mbi 99,9% e masës</b>.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Z & A -->
+<section class="s" id="numrat">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">03</span><div><h2>Numri atomik dhe numri i masës</h2><p>Dy numra mjaftojnë për të përshkruar bërthamën e çdo atomi.</p></div></div>
+    <div class="grid2" style="margin-bottom:22px">
+      <div class="card reveal">
+        <span class="tag">Z</span>
+        <h3 style="margin:10px 0 8px">Numri atomik</h3>
+        <p class="muted">Tregon numrin e <b style="color:var(--proton)">protoneve</b> në bërthamë. Ai e përcakton elementin: çdo atom me 6 protone është karbon, me 8 është oksigjen. Në një atom neutral numri i elektroneve është i barabartë me numrin e protoneve.</p>
+        <div class="formula">Z = numri i protoneve = numri i elektroneve</div>
+      </div>
+      <div class="card reveal">
+        <span class="tag">A</span>
+        <h3 style="margin:10px 0 8px">Numri i masës</h3>
+        <p class="muted">Është shuma e <b style="color:var(--proton)">protoneve</b> dhe <b style="color:var(--neutron)">neutroneve</b> (nukleoneve). Elektronet nuk llogariten sepse masa e tyre është shumë e vogël.</p>
+        <div class="formula">A = Z + N &nbsp;⇒&nbsp; <b>N = A − Z</b></div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="calc">
+        <div style="text-align:center">
+          <div class="muted small" style="margin-bottom:10px">Shënimi i një atomi</div>
+          <div class="big-nuc nuc" id="calcNuc"></div>
+          <div class="muted small" style="margin-top:12px"><span style="color:var(--gold)">A</span> lart majtas · <span style="color:var(--electron)">Z</span> poshtë majtas</div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:14px">🧮 Llogaritësi</h3>
+          <div class="grid2" style="gap:12px">
+            <div class="field"><label for="calcEl">Elementi (Z)</label><select id="calcEl"></select></div>
+            <div class="field"><label for="calcA">Numri i masës (A)</label><input type="number" id="calcA" min="1" max="300"></div>
+          </div>
+          <div class="err" id="calcErr"></div>
+          <div class="boxes">
+            <div class="box p"><div class="v" id="cP">0</div><div class="l">protone</div></div>
+            <div class="box n"><div class="v" id="cN">0</div><div class="l">neutrone</div></div>
+            <div class="box e"><div class="v" id="cE">0</div><div class="l">elektrone</div></div>
+          </div>
+          <p class="muted small" id="calcExp" style="margin-top:12px"></p>
+        </div>
+      </div>
+    </div>
+    <div class="card reveal tbl-wrap" style="margin-top:22px">
+      <table>
+        <thead><tr><th>Elementi</th><th>Z</th><th>A</th><th>Protone</th><th>Neutrone</th><th>Elektrone</th></tr></thead>
+        <tbody>
+          <tr><td>Oksigjen (O)</td><td>8</td><td>16</td><td>8</td><td>8</td><td>8</td></tr>
+          <tr><td>Natrium (Na)</td><td>11</td><td>23</td><td>11</td><td>12</td><td>11</td></tr>
+          <tr><td>Klor (Cl)</td><td>17</td><td>35</td><td>17</td><td>18</td><td>17</td></tr>
+          <tr><td>Hekur (Fe)</td><td>26</td><td>56</td><td>26</td><td>30</td><td>26</td></tr>
+          <tr><td>Ar (Au)</td><td>79</td><td>197</td><td>79</td><td>118</td><td>79</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 4 IZOTOPET -->
+<section class="s" id="izotopet">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">04</span><div><h2>Izotopet e atomeve</h2><p>Izotopet janë atome të të njëjtit element (i njëjti <b>Z</b>) që kanë numër të ndryshëm <b>neutronesh</b>, pra numër të ndryshëm mase <b>A</b>. Vetitë kimike janë pothuajse të njëjta, por masa dhe stabiliteti ndryshojnë.</p></div></div>
+    <div class="tabs reveal" id="isoTabs"></div>
+    <div class="grid3" id="isoGrid"></div>
+    <div class="card reveal" style="margin-top:22px">
+      <h3 style="margin-bottom:8px">Pse masa atomike e klorit është 35,45 dhe jo numër i plotë?</h3>
+      <p class="muted" style="margin:0">Sepse në natyrë klori është përzierje izotopesh: rreth <b>76%</b> <span class="nuc" style="font-size:1.25em"><span class="nuc-ms"><span class="a">35</span><span class="z">17</span></span>Cl</span> dhe rreth <b>24%</b> <span class="nuc" style="font-size:1.25em"><span class="nuc-ms"><span class="a">37</span><span class="z">17</span></span>Cl</span>. Mesatarja e ponderuar: 0,76 × 35 + 0,24 × 37 ≈ <span class="hl">35,5</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 JONET -->
+<section class="s" id="jonet">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">05</span><div><h2>Jonet dhe formimi i tyre</h2><p>Kur një atom <b>humb</b> ose <b>fiton</b> elektrone, numri i elektroneve nuk është më i barabartë me numrin e protoneve dhe atomi merr ngarkesë elektrike – bëhet <b>jon</b>.</p></div></div>
+    <div class="grid2" style="margin-bottom:22px">
+      <div class="card reveal">
+        <span class="badge cat">Kation (+)</span>
+        <h3 style="margin:10px 0 6px">Humb elektrone</h3>
+        <p class="muted">Metalet kanë pak elektrone në shtresën e jashtme dhe i humbin lehtë.</p>
+        <div class="eq">Na <span class="arrow">→</span> Na⁺ + e⁻</div>
+        <div class="eq">Mg <span class="arrow">→</span> Mg²⁺ + 2e⁻</div>
+      </div>
+      <div class="card reveal">
+        <span class="badge an">Anion (−)</span>
+        <h3 style="margin:10px 0 6px">Fiton elektrone</h3>
+        <p class="muted">Jometalet kanë shtresë të jashtme pothuajse të plotë dhe pranojnë elektrone.</p>
+        <div class="eq">Cl + e⁻ <span class="arrow">→</span> Cl⁻</div>
+        <div class="eq">O + 2e⁻ <span class="arrow">→</span> O²⁻</div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:4px">⚡ Laboratori i joneve</h3>
+      <p class="muted small">Shto ose hiq elektrone dhe shiko si ndryshon ngarkesa. Elektronet <span style="color:var(--gold)">e verdha</span> janë të fituara, rrathët me vija janë vendet e elektroneve të humbura.</p>
+      <div class="lab" style="margin-top:14px">
+        <div class="cv-wrap"><canvas id="ionCv"></canvas></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px">
+            <div class="ion-formula" id="ionF">Na<sup>+</sup></div>
+            <span class="badge" id="ionBadge"></span>
+          </div>
+          <div class="field"><label for="ionEl">Elementi</label><select id="ionEl"></select></div>
+          <div class="ctrls">
+            <button class="btn" id="ionMinus">− Hiq elektron</button>
+            <button class="btn" id="ionPlus">+ Shto elektron</button>
+          </div>
+          <dl class="kv">
+            <dt>Protone</dt><dd id="ionP" style="color:var(--proton)"></dd>
+            <dt>Elektrone</dt><dd id="ionE" style="color:var(--electron)"></dd>
+            <dt>Ngarkesa</dt><dd id="ionQ"></dd>
+            <dt>Shtresat</dt><dd class="cfg" id="ionCfg"></dd>
+          </dl>
+          <p id="ionMsg" class="small"></p>
+          <div class="muted small">Shembuj të shpejtë:</div>
+          <div class="presets" id="ionPresets"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 MODELET -->
+<section class="s" id="modelet">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">06</span><div><h2>Modelet atomike ndër vite</h2><p>Çdo model i ri lindi kur një eksperiment tregoi se modeli i vjetër nuk mjaftonte. Kështu funksionon shkenca.</p></div></div>
+    <div class="models">
+      <div class="card model reveal"><svg viewBox="0 0 200 200" id="mDalton"></svg><div class="yr">1803</div><h3>Dalton</h3><p>“Topi i ngurtë”: atomi si sferë e vogël, e plotë dhe e pandashme.</p><div class="lim">✗ Nuk njihte grimcat brenda atomit.</div></div>
+      <div class="card model reveal"><svg viewBox="0 0 200 200" id="mThomson"></svg><div class="yr">1904</div><h3>Thomson</h3><p>“Pudingu me rrush të thatë”: sferë pozitive me elektrone të shpërndara brenda.</p><div class="lim">✗ Nuk kishte bërthamë.</div></div>
+      <div class="card model reveal"><svg viewBox="0 0 200 200" id="mRuth"></svg><div class="yr">1911</div><h3>Rutherford</h3><p>“Modeli planetar”: bërthamë e vogël pozitive, elektronet rrotullohen rreth saj.</p><div class="lim">✗ Nuk shpjegonte pse elektronet nuk bien në bërthamë.</div></div>
+      <div class="card model reveal"><svg viewBox="0 0 200 200" id="mBohr"></svg><div class="yr">1913</div><h3>Bohr</h3><p>Elektronet lëvizin vetëm në shtresa me energji të caktuar (K, L, M, N…).</p><div class="lim">✗ Funksiononte mirë vetëm për hidrogjenin.</div></div>
+      <div class="card model reveal"><svg viewBox="0 0 200 200" id="mQuant"></svg><div class="yr">1926 →</div><h3>Kuantik</h3><p>“Reja elektronike”: dimë vetëm ku ka gjasa të jetë elektroni (orbitale).</p><div class="lim" style="color:var(--green)">✓ Modeli që përdoret sot.</div></div>
+    </div>
+    <div class="arrow-line">nga e thjeshta te e sakta</div>
+    <div class="card reveal" style="margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center">
+      <svg viewBox="0 0 220 160" width="220" style="max-width:100%" id="goldSvg"></svg>
+      <div><h3 style="margin-bottom:6px">Eksperimenti me fletën e arit</h3><p class="muted" style="margin:0">Rutherford gjuajti grimca alfa mbi një fletë ari shumë të hollë. Shumica kaluan drejt (atomi është kryesisht bosh), por rreth 1 në 8 000 u kthyen mbrapsht – sikur të gjuaje një predhë mbi letër dhe ajo të kthehej! Kjo provoi ekzistencën e bërthamës.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 SHTRESAT -->
+<section class="s" id="shtresat">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">07</span><div><h2>Shpërndarja e elektroneve në shtresa</h2><p>Elektronet vendosen në shtresa rreth bërthamës. Numri maksimal i elektroneve në shtresën <b>n</b> është <b>2n²</b>.</p></div></div>
+    <div class="shell-cap reveal">
+      <div class="card"><div class="L" style="color:#45d4ff">K</div><div class="muted small">n = 1</div><div class="max">max 2</div></div>
+      <div class="card"><div class="L" style="color:#7fb2ff">L</div><div class="muted small">n = 2</div><div class="max">max 8</div></div>
+      <div class="card"><div class="L" style="color:#a78bfa">M</div><div class="muted small">n = 3</div><div class="max">max 18</div></div>
+      <div class="card"><div class="L" style="color:#e37bd4">N</div><div class="muted small">n = 4</div><div class="max">max 32</div></div>
+    </div>
+    <div class="card reveal" style="margin-bottom:22px">
+      <ul class="rules" style="margin:0;padding-left:20px">
+        <li><b>Mbushen nga brenda jashtë</b> – fillimisht K, pastaj L, pastaj M…</li>
+        <li><b>Shtresa e jashtme mban maksimumi 8 elektrone</b> (rregulli i oktetit) – prandaj te K dhe Ca shtresa N fillon para se M të ketë 18.</li>
+        <li><b>Elektronet e shtresës së jashtme (valente)</b> përcaktojnë vetitë kimike. Numri i shtresave = perioda, elektronet valente = grupi.</li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-bottom:4px">🔬 Ndërto atomin tënd</h3>
+      <p class="muted small">Zgjidh një nga 20 elementet e para dhe shiko si mbushen shtresat.</p>
+      <div class="lab" style="margin-top:14px">
+        <div class="cv-wrap"><canvas id="bohrCv"></canvas><span class="cv-badge" id="bohrBadge"></span></div>
+        <div>
+          <div class="el-head">
+            <div class="tile"><span class="z" id="tZ"></span><span class="sym" id="tS"></span><span class="nm" id="tA"></span></div>
+            <div><h3 id="tName"></h3><div class="muted small" id="tType"></div></div>
+          </div>
+          <div class="ctrls" style="flex-wrap:nowrap">
+            <button class="btn" id="zPrev" aria-label="Elementi i mëparshëm">←</button>
+            <input type="range" id="zRange" min="1" max="20" value="11" aria-label="Numri atomik">
+            <button class="btn" id="zNext" aria-label="Elementi tjetër">→</button>
+          </div>
+          <dl class="kv">
+            <dt>Protone / Neutrone</dt><dd id="bPN"></dd>
+            <dt>Elektrone</dt><dd id="bE" style="color:var(--electron)"></dd>
+            <dt>Konfigurimi</dt><dd class="cfg" id="bCfg"></dd>
+            <dt>Elektrone valente</dt><dd id="bVal"></dd>
+            <dt>Perioda / Grupi</dt><dd id="bPG"></dd>
+          </dl>
+          <div class="ptable" id="ptable"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 JETA -->
+<section class="s" id="jeta">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">08</span><div><h2>Rëndësia e atomit në jetën e përditshme</h2><p>Të kuptuarit e atomit na dha energjinë, mjekësinë moderne, elektronikën dhe shumë më tepër.</p></div></div>
+    <div class="grid3 life">
+      <div class="card reveal"><div class="ico">⚡</div><h3>Energjia bërthamore</h3><p>Ndarja (fisioni) e bërthamave të uranit-235 çliron energji të madhe. Centralet bërthamore prodhojnë rreth 9–10% të elektricitetit në botë.</p></div>
+      <div class="card reveal"><div class="ico">🏥</div><h3>Mjekësia</h3><p>Rrezet X, skanimet PET, radioterapia për kancerin dhe jodi-131 për tiroiden – të gjitha mbështeten te fizika e atomit.</p></div>
+      <div class="card reveal"><div class="ico">🦴</div><h3>Datimi me karbon-14</h3><p>Duke matur sa C-14 ka mbetur (gjysmëjeta ≈ 5 730 vjet), arkeologët gjejnë moshën e eshtrave, drurit dhe objekteve të lashta.</p></div>
+      <div class="card reveal"><div class="ico">💡</div><h3>Elektronika</h3><p>Rryma elektrike është lëvizje elektronesh. Telefonat dhe kompjuterët punojnë me çipa silici që kontrollojnë elektronet.</p></div>
+      <div class="card reveal"><div class="ico">🛰️</div><h3>Ora atomike dhe GPS</h3><p>Atomet e ceziumit lëkunden 9 192 631 770 herë në sekondë. Kjo përcakton sekondën dhe bën të mundur GPS-in në telefon.</p></div>
+      <div class="card reveal"><div class="ico">🎆</div><h3>Ngjyrat dhe drita</h3><p>Kur elektronet kalojnë nga një shtresë më e lartë në një më të ulët lëshojnë dritë: natriumi jep të verdhë, stronciumi të kuqe, bakri blu-jeshile – kështu kanë ngjyra fishekzjarret.</p></div>
+      <div class="card reveal"><div class="ico">🔥</div><h3>Detektori i tymit</h3><p>Shumë detektorë përmbajnë sasi shumë të vogël amerikiumi-241, që jonizon ajrin; tymi ndërpret rrymën dhe alarmi bie.</p></div>
+      <div class="card reveal"><div class="ico">🧠</div><h3>Trupi i njeriut</h3><p>Jonet Na⁺, K⁺ dhe Ca²⁺ dërgojnë sinjalet nervore, kontraktojnë muskujt dhe forcojnë kockat.</p></div>
+      <div class="card reveal"><div class="ico">🧪</div><h3>Kimia dhe materialet</h3><p>Ilaçet, plastikat, plehrat dhe lidhjet metalike krijohen duke ditur si lidhen atomet me njëri-tjetrin.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 KURIOZITETE -->
+<section class="s" id="kuriozitete">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">09</span><div><h2>Kuriozitete shkencore për atomin</h2><p>A e dije?</p></div></div>
+    <div class="grid3">
+      <div class="card fact reveal"><div class="stat grad">~99,9999…%</div><p>e vëllimit të atomit është hapësirë bosh. Nëse do hiqej gjithë hapësira bosh nga atomet e njerëzimit, gjithë njerëzit do zinin vend sa një kokërr sheqeri.</p></div>
+      <div class="card fact reveal"><div class="stat grad">7 · 10²⁷</div><p>atome ndodhen afërsisht në trupin e një njeriu të rritur – shumë më tepër se yjet në universin e vëzhgueshëm.</p></div>
+      <div class="card fact reveal"><div class="stat grad">1836×</div><p>më i rëndë është protoni se elektroni. Prandaj masa e atomit është pothuajse e gjitha në bërthamë.</p></div>
+      <div class="card fact reveal"><div class="stat grad">✨ Pluhur yjesh</div><p>Karboni, oksigjeni dhe hekuri në trupin tënd u krijuan brenda yjeve miliarda vjet më parë.</p></div>
+      <div class="card fact reveal"><div class="stat grad">~74%</div><p>e masës së materies së zakonshme në univers është hidrogjen – atomi më i thjeshtë, me vetëm 1 proton dhe 1 elektron.</p></div>
+      <div class="card fact reveal"><div class="stat grad">½ milion</div><p>atome të vendosura krah për krah do zinin afërsisht sa trashësia e një fije floku.</p></div>
+      <div class="card fact reveal"><div class="stat grad">1,7 · 10²¹</div><p>molekula uji ka afërsisht në një pikë të vetme uji.</p></div>
+      <div class="card fact reveal"><div class="stat grad">Kuarke</div><p>Protonet dhe neutronet nuk janë grimca elementare: secili përbëhet nga 3 kuarke. Elektroni, përkundrazi, nuk ndahet më tej.</p></div>
+      <div class="card fact reveal"><div class="stat grad">Nuk prekim kurrë</div><p>Kur prek tavolinën, atomet nuk “takohen” vërtet – elektronet e tyre shtyjnë njëri-tjetrin. Ajo që ndjen është forca elektrike.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KUIZ -->
+<section class="s" id="kuiz">
+  <div class="wrap">
+    <div class="s-head reveal"><span class="num">?</span><div><h2>Testo njohuritë</h2><p>Një kuiz i shkurtër për gjithçka që mësuam.</p></div></div>
+    <div class="quiz" id="quiz"></div>
+    <div class="score" id="score"></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn" id="quizReset">Rifillo kuizin ↺</button></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px;font-family:'Space Grotesk';font-size:1.1rem;color:var(--text)">⚛ Bota e Atomit</p>
+    <p style="margin:0">Projekt në Kimi · Punoi: <b style="color:var(--text)">Klea Trenova</b></p>
+  </div>
+</footer>
+
+<script>
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- DATA ---------- */
+const EL=[null,
+ {s:'H',n:'Hidrogjen',A:1,t:'Jometal'},{s:'He',n:'Helium',A:4,t:'Gaz fisnik'},
+ {s:'Li',n:'Litium',A:7,t:'Metal alkalin'},{s:'Be',n:'Berilium',A:9,t:'Metal alkalino-tokësor'},
+ {s:'B',n:'Bor',A:11,t:'Gjysmëmetal'},{s:'C',n:'Karbon',A:12,t:'Jometal'},
+ {s:'N',n:'Azot',A:14,t:'Jometal'},{s:'O',n:'Oksigjen',A:16,t:'Jometal'},
+ {s:'F',n:'Fluor',A:19,t:'Halogjen'},{s:'Ne',n:'Neon',A:20,t:'Gaz fisnik'},
+ {s:'Na',n:'Natrium',A:23,t:'Metal alkalin'},{s:'Mg',n:'Magnez',A:24,t:'Metal alkalino-tokësor'},
+ {s:'Al',n:'Alumin',A:27,t:'Metal'},{s:'Si',n:'Silic',A:28,t:'Gjysmëmetal'},
+ {s:'P',n:'Fosfor',A:31,t:'Jometal'},{s:'S',n:'Squfur',A:32,t:'Jometal'},
+ {s:'Cl',n:'Klor',A:35,t:'Halogjen'},{s:'Ar',n:'Argon',A:40,t:'Gaz fisnik'},
+ {s:'K',n:'Kalium',A:39,t:'Metal alkalin'},{s:'Ca',n:'Kalcium',A:40,t:'Metal alkalino-tokësor'}];
+const NOBLE={2:'He',10:'Ne',18:'Ar'};
+
+function shellsOf(e){const caps=[2,8,8,18];const out=[];let r=e;for(let i=0;i<caps.length&&r>0;i++){const c=Math.min(r,caps[i]);out.push(c);r-=c;}return out;}
+function periodGroup(z){if(z<=2)return[1,z===1?1:18];if(z<=10)return[2,z<=4?z-2:z+8];if(z<=18)return[3,z<=12?z-10:z];return[4,z-18];}
+function nucHTML(A,Z,s){return `<span class="nuc-ms"><span class="a">${A}</span><span class="z">${Z}</span></span>${s}`;}
+function supCharge(q){if(q===0)return'';const m=Math.abs(q);return (m===1?'':m)+(q>0?'+':'−');}
+
+/* ---------- STARFIELD ---------- */
+(function(){const c=document.getElementById('stars'),x=c.getContext('2d');let st=[],W,H;
+ function rs(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  st=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.2+.2,p:Math.random()*6.28,s:Math.random()*.02+.004}));}
+ function f(){x.clearRect(0,0,W,H);const g=x.createRadialGradient(W*.8,H*.1,0,W*.8,H*.1,W*.7);g.addColorStop(0,'rgba(90,60,200,.16)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const g2=x.createRadialGradient(W*.1,H*.9,0,W*.1,H*.9,W*.6);g2.addColorStop(0,'rgba(20,120,200,.12)');g2.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g2;x.fillRect(0,0,W,H);
+  for(const s of st){s.p+=s.s;x.globalAlpha=.35+.45*Math.sin(s.p);x.fillStyle='#cfd8ff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill();}
+  x.globalAlpha=1;if(!reduce)requestAnimationFrame(f);}
+ addEventListener('resize',rs);rs();f();})();
+
+/* ---------- NUCLEUS (SVG) ---------- */
+function seededTypes(p,n){const t=[...Array(p).fill('p'),...Array(n).fill('n')];let s=p*131+n*17+7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+ for(let i=t.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[t[i],t[j]]=[t[j],t[i]];}return t;}
+function nucleusSVG(p,n,cx,cy,R){const t=seededTypes(p,n),N=t.length;const pr=N===1?R*.75:R/(.95*Math.sqrt(N)+1);const c=pr*.95;let o='';
+ for(let i=N-1;i>=0;i--){const r=c*Math.sqrt(i),a=i*2.39996;o+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(2)}" cy="${(cy+r*Math.sin(a)).toFixed(2)}" r="${pr.toFixed(2)}" fill="url(#g${t[i]})"/>`;}return o;}
+
+/* ---------- HERO ---------- */
+(function(){const svg=document.getElementById('heroSvg');let h=`<circle cx="250" cy="250" r="110" fill="url(#gglow)"/><g class="spin-slow">`;
+ const cols=['#45d4ff','#8fb6ff','#c4a7ff'];
+ [0,60,120].forEach((rot,i)=>{const path='M 40,250 a 210,72 0 1,0 420,0 a 210,72 0 1,0 -420,0';
+  h+=`<g transform="rotate(${rot} 250 250)"><path d="${path}" fill="none" stroke="${cols[i]}" stroke-opacity=".35" stroke-width="1.6"/>
+  <circle r="8" fill="url(#ge)" filter="url(#glow)">${reduce?'':`<animateMotion dur="${3.2+i*.9}s" repeatCount="indefinite" path="${path}" begin="-${i*1.1}s"/>`}</circle>
+  <circle r="8" fill="url(#ge)" filter="url(#glow)">${reduce?'':`<animateMotion dur="${3.2+i*.9}s" repeatCount="indefinite" path="${path}" begin="-${i*1.1+(3.2+i*.9)/2}s"/>`}</circle></g>`;});
+ h+=`</g>`+nucleusSVG(6,6,250,250,34);svg.innerHTML=h;})();
+
+/* ---------- STRUCTURE DIAGRAM ---------- */
+(function(){const s=document.getElementById('structSvg');const cx=230,cy=220;let h=`<circle cx="${cx}" cy="${cy}" r="70" fill="url(#gglow)"/>
+ <circle cx="${cx}" cy="${cy}" r="90" fill="none" stroke="#7fb2ff" stroke-opacity=".35" stroke-width="1.5"/>
+ <circle cx="${cx}" cy="${cy}" r="170" fill="none" stroke="#a78bfa" stroke-opacity=".35" stroke-width="1.5"/>`;
+ const ring=(r,n,dur,off)=>{let g=`<g>${reduce?'':`<animateTransform attributeName="transform" type="rotate" from="${off} ${cx} ${cy}" to="${off+360} ${cx} ${cy}" dur="${dur}s" repeatCount="indefinite"/>`}`;
+  for(let k=0;k<n;k++){const a=k*2*Math.PI/n;g+=`<circle cx="${cx+r*Math.cos(a)}" cy="${cy+r*Math.sin(a)}" r="8" fill="url(#ge)" filter="url(#glow)"/>`;}return g+'</g>';};
+ h+=ring(90,2,9,0)+ring(170,4,18,20)+nucleusSVG(6,6,cx,cy,30);
+ const lab=(x1,y1,x2,y2,t,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.3" stroke-dasharray="3 3"/><circle cx="${x1}" cy="${y1}" r="3" fill="${c}"/><text x="${x2+6}" y="${y2+5}" fill="${c}" font-size="15" font-family="Space Grotesk,Inter" font-weight="600">${t}</text>`;
+ h+=lab(cx+22,cy-14,410,60,'Bërthama','#ff8fa0')+lab(cx+90*.7,cy+90*.7,410,330,'Shtresa K (2 e⁻)','#7fb2ff')+lab(cx+170*.94,cy-170*.34,410,150,'Shtresa L (4 e⁻)','#c4a7ff');
+ h+=`<text x="${cx}" y="425" fill="#a2acd0" font-size="14" text-anchor="middle" font-family="Inter">Atomi i karbonit: 6 protone, 6 neutrone, 6 elektrone</text>`;
+ s.innerHTML=h;})();
+
+/* ---------- CALCULATOR ---------- */
+(function(){const sel=document.getElementById('calcEl'),inA=document.getElementById('calcA');
+ for(let z=1;z<=20;z++)sel.add(new Option(`${z} – ${EL[z].n} (${EL[z].s})`,z));sel.value=11;inA.value=23;
+ function up(){const Z=+sel.value,A=Math.round(+inA.value),e=EL[Z],err=document.getElementById('calcErr');
+  if(!A||A<Z){err.textContent='Numri i masës duhet të jetë ≥ Z (një atom ka të paktën aq nukleone sa protone).';return;}err.textContent='';
+  document.getElementById('calcNuc').innerHTML=nucHTML(A,Z,e.s);
+  document.getElementById('cP').textContent=Z;document.getElementById('cN').textContent=A-Z;document.getElementById('cE').textContent=Z;
+  document.getElementById('calcExp').innerHTML=`${e.n}: protone = Z = <b>${Z}</b>; neutrone = A − Z = ${A} − ${Z} = <b>${A-Z}</b>; elektrone (atom neutral) = <b>${Z}</b>.`+(A!==e.A?` <span class="hl">Ky është një izotop më i rrallë – izotopi më i zakonshëm ka A = ${e.A}.</span>`:'');}
+ sel.onchange=()=>{inA.value=EL[+sel.value].A;up();};inA.oninput=up;up();})();
+
+/* ---------- ISOTOPES ---------- */
+(function(){const D={
+ 'Hidrogjeni':{s:'H',Z:1,list:[{A:1,nm:'Protium',ab:'99,98%',note:'Izotopi më i zakonshëm – pa asnjë neutron.'},{A:2,nm:'Deuterium',ab:'0,015%',note:'Formon “ujin e rëndë” (D₂O), që përdoret në reaktorë bërthamorë.'},{A:3,nm:'Tritium',ab:'gjurmë',note:'Radioaktiv (gjysmëjeta ≈ 12,3 vjet); përdoret në ora që ndriçojnë.'}]},
+ 'Karboni':{s:'C',Z:6,list:[{A:12,nm:'Karbon-12',ab:'98,9%',note:'I qëndrueshëm; përdoret si bazë për njësinë e masës atomike (u).'},{A:13,nm:'Karbon-13',ab:'1,1%',note:'I qëndrueshëm; përdoret në studime mjekësore e kimike (RMN).'},{A:14,nm:'Karbon-14',ab:'gjurmë',note:'Radioaktiv (gjysmëjeta ≈ 5 730 vjet); përdoret për datimin e fosileve.'}]},
+ 'Urani':{s:'U',Z:92,list:[{A:234,nm:'Uran-234',ab:'0,005%',note:'Shfaqet nga zbërthimi i uranit-238.'},{A:235,nm:'Uran-235',ab:'0,72%',note:'Ndahet lehtë (fision) – “karburanti” i centraleve bërthamore.'},{A:238,nm:'Uran-238',ab:'99,27%',note:'Më i zakonshmi; gjysmëjeta ≈ 4,5 miliardë vjet – sa mosha e Tokës!'}]}};
+ const tabs=document.getElementById('isoTabs'),grid=document.getElementById('isoGrid');
+ function show(k){[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===k));const d=D[k];
+  grid.innerHTML=d.list.map(i=>{const n=i.A-d.Z;return `<div class="card iso-card"><div class="big-nuc nuc">${nucHTML(i.A,d.Z,d.s)}</div>
+   <svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="70" fill="url(#gglow)"/>${nucleusSVG(d.Z,n,75,75,d.Z>50?62:Math.min(56,14+Math.sqrt(i.A)*9))}</svg>
+   <h3>${i.nm}</h3><div class="iso-meta"><span class="chip p">${d.Z} protone</span><span class="chip n">${n} neutrone</span><span class="chip">${i.ab}</span></div><p class="muted small" style="margin:0">${i.note}</p></div>`;}).join('');}
+ Object.keys(D).forEach(k=>{const b=document.createElement('button');b.className='tab';b.textContent=k;b.onclick=()=>show(k);tabs.appendChild(b);});show('Hidrogjeni');})();
+
+/* ---------- CANVAS ATOM ---------- */
+const nucCache={};
+function fit(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}const ctx=cv.getContext('2d');ctx.setTransform(d,0,0,d,0,0);return{ctx,W:r.width,H:r.height};}
+function drawNucleus(ctx,cx,cy,R,p,n){const key=p+'_'+n;if(!nucCache[key])nucCache[key]=seededTypes(p,n);const t=nucCache[key],N=t.length;const pr=N===1?R*.75:R/(.95*Math.sqrt(N)+1),c=pr*.95;
+ for(let i=N-1;i>=0;i--){const r=c*Math.sqrt(i),a=i*2.39996,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);const g=ctx.createRadialGradient(x-pr*.35,y-pr*.4,pr*.1,x,y,pr);
+  if(t[i]==='p'){g.addColorStop(0,'#ffd0d6');g.addColorStop(.55,'#ff5d73');g.addColorStop(1,'#a51d36');}else{g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#9fb0d4');g.addColorStop(1,'#4e5d82');}
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,pr,0,6.2832);ctx.fill();}}
+function drawElectron(ctx,x,y,kind){if(kind==='ghost'){ctx.save();ctx.setLineDash([2,3]);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,6,0,6.2832);ctx.stroke();ctx.restore();return;}
+ const col=kind==='gold'?'#ffd166':'#45d4ff';ctx.save();ctx.shadowColor=col;ctx.shadowBlur=16;ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,y,6,0,6.2832);ctx.fill();ctx.restore();
+ ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(x-1.8,y-1.8,1.9,0,6.2832);ctx.fill();}
+const SHELLCOL=['rgba(69,212,255,','rgba(127,178,255,','rgba(167,139,250,','rgba(227,123,212,'];
+function drawAtom(cv,Z,e,N,t){const{ctx,W,H}=fit(cv);ctx.clearRect(0,0,W,H);const cx=W/2,cy=H/2,R=Math.min(W,H)/2-18;
+ const shN=shellsOf(Z),shI=shellsOf(e),ns=Math.max(shN.length,shI.length);const tot=Z+N;
+ const nucR=Math.max(11,Math.min(R*.2,7+Math.sqrt(tot)*3.3));const gap=(R-nucR-4)/Math.max(ns,3);
+ const g=ctx.createRadialGradient(cx,cy,0,cx,cy,nucR*3);g.addColorStop(0,'rgba(255,110,135,.35)');g.addColorStop(1,'rgba(255,110,135,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,nucR*3,0,6.2832);ctx.fill();
+ for(let i=0;i<ns;i++){const r=nucR+gap*(i+1),cI=shI[i]||0,cN=shN[i]||0;
+  ctx.save();if(cI===0)ctx.setLineDash([4,5]);ctx.strokeStyle=SHELLCOL[i]+(cI===0?'.3)':'.4)');ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,r,0,6.2832);ctx.stroke();ctx.restore();
+  ctx.fillStyle=SHELLCOL[i]+'.85)';ctx.font='600 12px Inter,sans-serif';ctx.fillText('KLMN'[i],cx+r*.7071+5,cy-r*.7071-5);
+  const slots=Math.max(cI,cN),sp=.75/Math.sqrt(i+1);
+  for(let k=0;k<slots;k++){const a=t*sp*(i%2?-1:1)+k*6.2832/slots+i*.7,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);
+   drawElectron(ctx,x,y,k>=cI?'ghost':(k>=cN?'gold':'n'));}}
+ drawNucleus(ctx,cx,cy,nucR,Z,N);}
+
+const anim=[];
+function animate(ts){const t=reduce?0:ts/1000;for(const a of anim)if(a.vis)a.draw(t);requestAnimationFrame(animate);}
+function register(cv,draw){const a={cv,draw,vis:true};anim.push(a);new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting)).observe(cv);return a;}
+
+/* ---------- BOHR BUILDER ---------- */
+(function(){let Z=11;const cv=document.getElementById('bohrCv'),rng=document.getElementById('zRange'),pt=document.getElementById('ptable');
+ for(let z=1;z<=20;z++){const b=document.createElement('button');const[per]=periodGroup(z);const col=z===1?1:z===2?8:z<=10?z-2:z<=18?z-10:z-18;
+  b.style.gridRow=per;b.style.gridColumn=col;b.innerHTML=`<small>${z}</small>${EL[z].s}`;b.title=EL[z].n;b.onclick=()=>set(z);pt.appendChild(b);}
+ function set(z){Z=Math.max(1,Math.min(20,z));rng.value=Z;const e=EL[Z],N=e.A-Z,sh=shellsOf(Z),[per,grp]=periodGroup(Z);
+  document.getElementById('tZ').textContent=Z;document.getElementById('tS').textContent=e.s;document.getElementById('tA').textContent='A = '+e.A;
+  document.getElementById('tName').textContent=e.n;document.getElementById('tType').textContent=e.t;
+  document.getElementById('bPN').innerHTML=`<span style="color:var(--proton)">${Z} p⁺</span> · <span style="color:var(--neutron)">${N} n⁰</span>`;
+  document.getElementById('bE').textContent=Z+' e⁻';document.getElementById('bCfg').textContent=sh.map((c,i)=>'KLMN'[i]+c).join('  ')+'   ('+sh.join(', ')+')';
+  document.getElementById('bVal').textContent=sh[sh.length-1]+(NOBLE[Z]?' – shtresë e plotë, shumë i qëndrueshëm':'');
+  document.getElementById('bPG').textContent=`Perioda ${per} · Grupi ${grp}`;document.getElementById('bohrBadge').textContent=`${e.n} · ${sh.length} shtresa`;
+  [...pt.children].forEach((b,i)=>b.classList.toggle('on',i+1===Z));}
+ rng.oninput=()=>set(+rng.value);document.getElementById('zPrev').onclick=()=>set(Z-1);document.getElementById('zNext').onclick=()=>set(Z+1);
+ register(cv,t=>drawAtom(cv,Z,Z,EL[Z].A-Z,t));set(11);})();
+
+/* ---------- ION LAB ---------- */
+(function(){let Z=11,e=10;const cv=document.getElementById('ionCv'),sel=document.getElementById('ionEl');
+ for(let z=1;z<=20;z++)sel.add(new Option(`${EL[z].n} (${EL[z].s}) – Z = ${z}`,z));
+ function upd(){const q=Z-e,el=EL[Z];sel.value=Z;
+  document.getElementById('ionF').innerHTML=el.s+(q?`<sup>${supCharge(q)}</sup>`:'');
+  const b=document.getElementById('ionBadge');b.className='badge '+(q>0?'cat':q<0?'an':'neu');b.textContent=q>0?'Kation':q<0?'Anion':'Atom neutral';
+  document.getElementById('ionP').textContent=Z;document.getElementById('ionE').textContent=e;
+  document.getElementById('ionQ').innerHTML=`${Z} (+) − ${e} (−) = <span style="color:${q>0?'#ffb3bd':q<0?'var(--gold)':'var(--green)'}">${q>0?'+':''}${q}</span>`;
+  document.getElementById('ionCfg').textContent=e?shellsOf(e).join(', '):'–';
+  const m=document.getElementById('ionMsg');
+  if(NOBLE[e]&&q!==0)m.innerHTML=`<span class="ok">✓ Jon i qëndrueshëm!</span> <span class="muted">Ka të njëjtin konfigurim elektronik si gazi fisnik ${NOBLE[e]} (shtresë e jashtme e plotë).</span>`;
+  else if(q===0&&NOBLE[Z])m.innerHTML=`<span class="ok">✓ Gaz fisnik</span> <span class="muted">– shtresa e jashtme është plot, prandaj nuk formon jone lehtë.</span>`;
+  else if(q===0)m.innerHTML=`<span class="muted">Atom neutral: protone = elektrone. Provo të heqësh ose të shtosh elektrone.</span>`;
+  else if(e===0)m.innerHTML=`<span class="muted">Ka mbetur vetëm bërthama (p.sh. H⁺ është thjesht një proton).</span>`;
+  else m.innerHTML=`<span class="muted">Ky jon nuk ka shtresë të jashtme të plotë – në natyrë është i paqëndrueshëm.</span>`;
+  document.getElementById('ionMinus').disabled=e<=Math.max(0,Z-3);document.getElementById('ionPlus').disabled=e>=Math.min(20,Z+3);}
+ sel.onchange=()=>{Z=+sel.value;e=Z;upd();};
+ document.getElementById('ionMinus').onclick=()=>{e=Math.max(Math.max(0,Z-3),e-1);upd();};
+ document.getElementById('ionPlus').onclick=()=>{e=Math.min(Math.min(20,Z+3),e+1);upd();};
+ const P=document.getElementById('ionPresets');[[11,10,'Na⁺'],[12,10,'Mg²⁺'],[13,10,'Al³⁺'],[19,18,'K⁺'],[20,18,'Ca²⁺'],[9,10,'F⁻'],[8,10,'O²⁻'],[17,18,'Cl⁻'],[16,18,'S²⁻']].forEach(([z,ee,l])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{Z=z;e=ee;upd();};P.appendChild(b);});
+ register(cv,t=>drawAtom(cv,Z,e,EL[Z].A-Z,t));upd();})();
+
+/* ---------- MODELS ---------- */
+(function(){
+ document.getElementById('mDalton').innerHTML=`<circle cx="100" cy="100" r="62" fill="url(#gdalton)"/><ellipse cx="80" cy="74" rx="18" ry="10" fill="#fff" opacity=".25"/>`;
+ let th=`<circle cx="100" cy="100" r="70" fill="url(#gthomson)"/>`;const pts=[[70,70],[118,62],[140,100],[95,98],[60,115],[120,135],[85,145],[150,135],[100,58],[75,92],[128,100]];
+ pts.forEach(([x,y],i)=>{th+=`<circle cx="${x}" cy="${y}" r="7" fill="url(#ge)"/><text x="${x}" y="${y+3.5}" font-size="11" font-weight="700" text-anchor="middle" fill="#05293a">−</text>`;});
+ document.getElementById('mThomson').innerHTML=th;
+ let ru=`<circle cx="100" cy="100" r="26" fill="url(#gglow)"/>`;[0,60,120].forEach((r,i)=>{const p='M 22,100 a 78,26 0 1,0 156,0 a 78,26 0 1,0 -156,0';
+  ru+=`<g transform="rotate(${r} 100 100)"><path d="${p}" fill="none" stroke="#7fb2ff" stroke-opacity=".4"/><circle r="5" fill="url(#ge)" filter="url(#glow)">${reduce?'':`<animateMotion dur="${2.4+i*.7}s" repeatCount="indefinite" path="${p}"/>`}</circle></g>`;});
+ ru+=`<circle cx="100" cy="100" r="7" fill="url(#gp)"/>`;document.getElementById('mRuth').innerHTML=ru;
+ let bo=`<circle cx="100" cy="100" r="40" fill="url(#gglow)"/>`;[[32,2,4],[56,8,7],[82,1,10]].forEach(([r,n,d],i)=>{bo+=`<circle cx="100" cy="100" r="${r}" fill="none" stroke="${['#45d4ff','#7fb2ff','#a78bfa'][i]}" stroke-opacity=".45"/><g>${reduce?'':`<animateTransform attributeName="transform" type="rotate" from="0 100 100" to="${i%2?-360:360} 100 100" dur="${d}s" repeatCount="indefinite"/>`}`;
+  for(let k=0;k<n;k++){const a=k*2*Math.PI/n;bo+=`<circle cx="${100+r*Math.cos(a)}" cy="${100+r*Math.sin(a)}" r="4.5" fill="url(#ge)" filter="url(#glow)"/>`;}bo+='</g>';});
+ bo+=nucleusSVG(11,12,100,100,15);document.getElementById('mBohr').innerHTML=bo;
+ let qu='';let s=42;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+ for(let i=0;i<700;i++){const u=Math.max(1e-6,rnd()),v=rnd();const r=Math.abs(Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v))*30+8;const a=rnd()*6.2832;const x=100+r*Math.cos(a)*1.25*(1+.08*Math.cos(2*a)),y=100+r*Math.sin(a);
+  if(x>4&&x<196&&y>4&&y<196)qu+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.4" fill="#45d4ff" opacity="${(.25+.6*Math.exp(-r/40)).toFixed(2)}"/>`;}
+ qu+=`<circle cx="100" cy="100" r="6" fill="url(#gp)"/>`;document.getElementById('mQuant').innerHTML=qu;
+ // gold foil
+ let gf=`<rect x="120" y="10" width="8" height="140" rx="2" fill="#ffd166" opacity=".85"/><text x="124" y="157" font-size="10" fill="#a2acd0" text-anchor="middle">flet ari</text><rect x="4" y="68" width="26" height="24" rx="4" fill="#3a4470"/><text x="17" y="104" font-size="9" fill="#a2acd0" text-anchor="middle">burimi α</text>`;
+ const paths=['M30 80 L215 80','M30 76 L215 62','M30 84 L215 98','M30 78 L124 74 L215 30','M30 80 L120 80 L40 40'];
+ paths.forEach((p,i)=>{gf+=`<path d="${p}" fill="none" stroke="${i===4?'#ff5d73':'#45d4ff'}" stroke-opacity=".35" stroke-dasharray="3 3"/><circle r="3.5" fill="${i===4?'#ff5d73':'#45d4ff'}" filter="url(#glow)">${reduce?'':`<animateMotion dur="2.4s" begin="${i*.35}s" repeatCount="indefinite" path="${p}"/>`}</circle>`;});
+ document.getElementById('goldSvg').innerHTML=gf;})();
+
+/* ---------- QUIZ ---------- */
+(function(){const Q=[
+ ['Cila grimcë ka ngarkesë negative?',['Protoni','Neutroni','Elektroni','Bërthama'],2],
+ ['Kush e zbuloi bërthamën e atomit?',['John Dalton','Ernest Rutherford','Niels Bohr','J. J. Thomson'],1],
+ ['Një atom ka Z = 11 dhe A = 23. Sa neutrone ka?',['11','12','23','34'],1],
+ ['Izotopet e të njëjtit element ndryshojnë në numrin e…',['protoneve','elektroneve','neutroneve','shtresave'],2],
+ ['Sa elektrone mban maksimalisht shtresa L (n = 2)?',['2','8','18','32'],1],
+ ['Kur atomi i klorit merr një elektron, formohet…',['kationi Cl⁺','anioni Cl⁻','një izotop i ri','një atom neutral'],1],
+ ['Cili model e përshkruan atomin si “puding me rrush të thatë”?',['Modeli i Thomson-it','Modeli i Bohr-it','Modeli kuantik','Modeli i Dalton-it'],0],
+ ['Konfigurimi elektronik i natriumit (Z = 11) është:',['2, 9','2, 8, 1','8, 2, 1','2, 7, 2'],1]];
+ const box=document.getElementById('quiz'),sc=document.getElementById('score');let right=0,done=0;
+ function build(){right=0;done=0;sc.textContent='';box.innerHTML='';Q.forEach(([q,o,c],i)=>{const d=document.createElement('div');d.className='card q';d.innerHTML=`<h4>${i+1}. ${q}</h4><div class="opts"></div>`;
+  const op=d.querySelector('.opts');o.forEach((t,j)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{[...op.children].forEach((x,k)=>{x.disabled=true;if(k===c)x.classList.add('right');});if(j!==c)b.classList.add('wrong');else right++;done++;
+   if(done===Q.length){const p=right/Q.length;sc.innerHTML=`Rezultati: <span class="grad">${right} / ${Q.length}</span> ${p===1?'🏆 Perfekt!':p>=.75?'🎉 Shumë mirë!':p>=.5?'👍 Mirë!':'📚 Lexo edhe një herë dhe provo përsëri!'}`;}};op.appendChild(b);});box.appendChild(d);});}
+ document.getElementById('quizReset').onclick=build;build();})();
+
+/* ---------- REVEAL + NAV ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const navLinks=[...document.querySelectorAll('#links a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('active',on);if(on)a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section.s').forEach(s=>so.observe(s));
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
